@@ -5,6 +5,7 @@
 
 /* Componentes e páginas */
 @import "../styles/campaign-header-hero.css";
+@import "../styles/candidate-media.css";
 @import "../styles/home-about.css";
 @import "../styles/home-bandeiras.css";
 @import "../styles/home-gabinete.css";

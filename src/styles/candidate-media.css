@@ -1,0 +1,126 @@
+/* =========================================================
+   Candidate media — frame + fallback premium neutro
+   ========================================================= */
+
+.candidate-media {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  background: #001a3f;
+}
+
+.candidate-media-img {
+  object-fit: cover;
+  object-position: center top;
+}
+
+.candidate-media-fallback,
+.candidate-media-fallback-fill {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background:
+    linear-gradient(155deg, #00132f 0%, #00275a 42%, #063e99 78%, #001a3f 100%);
+}
+
+.candidate-media-fallback--portrait,
+.candidate-media-fallback--square,
+.candidate-media-fallback--wide,
+.candidate-media-fallback--card {
+  width: 100%;
+  height: 100%;
+}
+
+.candidate-media-fallback-glow {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.candidate-media-fallback-glow--a {
+  width: 70%;
+  height: 55%;
+  right: -12%;
+  top: -8%;
+  background: radial-gradient(circle, rgba(8, 166, 75, 0.28) 0%, transparent 68%);
+}
+
+.candidate-media-fallback-glow--b {
+  width: 65%;
+  height: 50%;
+  left: -18%;
+  bottom: -10%;
+  background: radial-gradient(circle, rgba(255, 211, 26, 0.22) 0%, transparent 70%);
+}
+
+.candidate-media-fallback-arc {
+  position: absolute;
+  border-radius: 50%;
+  border-style: solid;
+  border-color: transparent;
+  pointer-events: none;
+}
+
+.candidate-media-fallback-arc--yellow {
+  width: min(88%, 320px);
+  aspect-ratio: 1;
+  left: -10%;
+  top: 6%;
+  border-width: 2px;
+  border-top-color: rgba(255, 211, 26, 0.75);
+  border-right-color: rgba(255, 211, 26, 0.28);
+  transform: rotate(-18deg);
+}
+
+.candidate-media-fallback-arc--green {
+  width: min(72%, 260px);
+  aspect-ratio: 1;
+  right: -8%;
+  bottom: 10%;
+  border-width: 2px;
+  border-bottom-color: rgba(8, 166, 75, 0.55);
+  border-left-color: rgba(8, 166, 75, 0.22);
+  transform: rotate(14deg);
+}
+
+.candidate-media-fallback-grid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.18;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(circle at 50% 45%, black 20%, transparent 78%);
+  pointer-events: none;
+}
+
+.candidate-media-fallback-mark {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-league-spartan), "League Spartan", sans-serif;
+  font-size: clamp(3.5rem, 12vw, 5.5rem);
+  font-weight: 900;
+  letter-spacing: -0.06em;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: 0 12px 40px rgba(0, 10, 30, 0.35);
+}
+
+.candidate-media-fallback-caption {
+  position: absolute;
+  z-index: 1;
+  left: 1.1rem;
+  right: 1.1rem;
+  bottom: 1.1rem;
+  color: rgba(255, 255, 255, 0.78);
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-align: center;
+}

@@ -1,6 +1,6 @@
 /* =========================================================
-   Campaign header + Hero (imagem-base + overlays funcionais)
-   Arte desktop: /hero/hero-final.png (2160 × 1000)
+   Campaign header + Hero institucional (sem foto de pessoa)
+   Fundo: /hero/place.jpg — texto e faixa em HTML
    ========================================================= */
 
 .campaign-header {
@@ -176,7 +176,6 @@
   pointer-events: auto;
 }
 
-/* Menu aberto: header e painel acima de seções / WhatsApp */
 body.campaign-menu-open .campaign-hero {
   z-index: 200;
 }
@@ -235,42 +234,122 @@ body.campaign-menu-open .whatsapp-float {
   color: var(--hero-yellow);
 }
 
-/* Hero desktop: proporção exata da arte (2160×1000) — sem 100svh, sem deformação */
+/* —— Hero —— */
 .campaign-hero {
   position: relative;
   isolation: isolate;
+  display: flex;
+  flex-direction: column;
   width: 100%;
-  max-width: none;
-  aspect-ratio: 2160 / 1000;
+  min-height: clamp(520px, 72vw, 760px);
   margin: 0;
   padding: 0;
   overflow: hidden;
   color: white;
   background: var(--hero-blue);
-  transform: none;
-  zoom: normal;
 }
 
-.hero-base-img {
+.hero-bg-img {
   position: absolute !important;
   inset: 0;
   display: block;
   width: 100% !important;
   height: 100% !important;
   object-fit: cover;
-  object-position: center;
-  image-rendering: auto;
-  transform: none;
+  object-position: 62% center;
+  z-index: 0;
 }
 
-.hero-base-img--mobile {
-  display: none !important;
+.hero-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(105deg, rgba(0, 16, 40, 0.92) 0%, rgba(0, 20, 48, 0.78) 38%, rgba(0, 26, 63, 0.42) 62%, rgba(0, 18, 42, 0.28) 100%),
+    linear-gradient(180deg, rgba(0, 14, 36, 0.55) 0%, transparent 22%, transparent 58%, rgba(0, 14, 36, 0.55) 100%);
+}
+
+.hero-stage {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding:
+    calc(clamp(72px, 7vw, 108px) + 1.25rem)
+    clamp(1.25rem, 5vw, 4.5rem)
+    1.75rem;
+}
+
+.hero-copy {
+  width: min(100%, 40rem);
+  max-width: 65%;
+}
+
+.hero-eyebrow {
+  margin: 0;
+  color: var(--hero-yellow);
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-size: clamp(0.7rem, 1vw, 0.85rem);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-shadow: 0 2px 12px rgba(0, 10, 30, 0.45);
+}
+
+.hero-name {
+  margin: 0.85rem 0 0;
+  color: var(--hero-white);
+  font-family: var(--font-league-spartan), "League Spartan", sans-serif;
+  font-size: clamp(2.75rem, 7.2vw, 6.25rem);
+  font-weight: 900;
+  line-height: 0.92;
+  letter-spacing: -0.055em;
+  text-transform: uppercase;
+  text-shadow: 0 10px 36px rgba(0, 8, 28, 0.4);
+}
+
+.hero-name-accent {
+  display: block;
+  margin-top: 0.12em;
+  color: var(--hero-yellow);
+  font-family: var(--font-league-spartan), "League Spartan", sans-serif;
+  font-size: 0.42em;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-transform: none;
+}
+
+.hero-slogan {
+  margin: 1.15rem 0 0;
+  max-width: 34ch;
+  color: rgba(255, 255, 255, 0.9);
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-size: clamp(1rem, 1.5vw, 1.35rem);
+  font-weight: 500;
+  line-height: 1.45;
+  text-shadow: 0 2px 14px rgba(0, 10, 30, 0.4);
+}
+
+.hero-slogan strong {
+  color: var(--hero-yellow);
+  font-weight: 700;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 1.75rem;
 }
 
 .hero-button {
-  position: absolute;
-  left: 6.5%;
-  top: 72%;
+  position: relative;
   z-index: 20;
   display: inline-flex;
   align-items: center;
@@ -293,74 +372,134 @@ body.campaign-menu-open .whatsapp-float {
   text-transform: uppercase;
   white-space: nowrap;
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
-  transform: none;
-  filter: none;
-  backface-visibility: visible;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
   transition: box-shadow 180ms ease, background-color 180ms ease;
 }
 
 .hero-button:hover {
-  transform: none;
-  filter: none;
   background: #ffe04a;
   box-shadow: 0 14px 32px rgba(0, 0, 0, 0.28);
 }
 
-/* Desktop ≥1024px: arte ultrawide intacta — não alterar proporção/posição */
-@media (min-width: 1024px) {
-  .campaign-hero {
-    aspect-ratio: 2160 / 1000;
+.hero-button:focus-visible {
+  outline: 3px solid var(--hero-white);
+  outline-offset: 3px;
+}
+
+/* Faixa inferior institucional */
+.hero-strip {
+  position: relative;
+  z-index: 6;
+  display: grid;
+  grid-template-columns: 1fr;
+  width: 100%;
+  margin-top: auto;
+}
+
+.hero-strip-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  min-height: 52px;
+  padding: 0.85rem 1.1rem;
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-size: clamp(0.68rem, 1.1vw, 0.82rem);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: center;
+  line-height: 1.25;
+}
+
+.hero-strip-item svg {
+  flex-shrink: 0;
+}
+
+.hero-strip-item--yellow {
+  background: var(--hero-yellow);
+  color: #001a3f;
+}
+
+.hero-strip-item--green {
+  background: var(--hero-green);
+  color: white;
+}
+
+.hero-strip-item--navy {
+  background: #00132f;
+  color: white;
+}
+
+.hero-strip-item em {
+  font-style: normal;
+  color: var(--hero-yellow);
+  font-weight: 800;
+}
+
+@media (min-width: 700px) {
+  .hero-strip {
+    grid-template-columns: repeat(3, 1fr);
   }
 
-  .hero-base-img--desktop {
-    display: block !important;
-  }
-
-  .hero-base-img--mobile {
-    display: none !important;
+  .hero-strip-item {
+    min-height: 58px;
+    justify-content: flex-start;
+    padding-inline: clamp(1rem, 2.2vw, 2rem);
+    text-align: left;
   }
 }
 
-/* Tablet e celular: composição full-bleed — só o CTA por cima da arte */
+@media (min-width: 1024px) {
+  .campaign-hero {
+    min-height: clamp(560px, 56vw, 720px);
+    aspect-ratio: 21 / 9;
+    max-height: 780px;
+  }
+
+  .hero-bg-img {
+    object-position: 58% center;
+  }
+
+  .hero-copy {
+    max-width: 58%;
+  }
+
+  .hero-name {
+    font-size: clamp(4rem, 6.4vw, 6.5rem);
+  }
+}
+
+@media (min-width: 1440px) {
+  .campaign-hero {
+    min-height: 680px;
+  }
+
+  .hero-stage {
+    padding-left: 4.5rem;
+    padding-right: 4.5rem;
+  }
+}
+
+/* Tablet / mobile */
 @media (max-width: 1023px) {
   .campaign-hero {
-    width: 100%;
+    min-height: min(88svh, 820px);
     aspect-ratio: auto;
-    height: auto;
-    min-height: 85svh;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    align-items: flex-start;
-    padding: 0 0 max(1.25rem, env(safe-area-inset-bottom));
+    max-height: none;
   }
 
-  .hero-base-img--desktop {
-    display: none !important;
+  .hero-bg-img {
+    object-position: center 40%;
   }
 
-  .hero-base-img--mobile {
-    display: block !important;
-    object-fit: cover;
-    object-position: center 18%;
-  }
-
-  .campaign-hero::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    pointer-events: none;
+  .hero-veil {
     background:
-      linear-gradient(180deg, rgba(0, 18, 42, 0.55) 0%, rgba(0, 18, 42, 0.12) 28%, rgba(0, 18, 42, 0.15) 55%, rgba(0, 18, 42, 0.72) 100%);
+      linear-gradient(180deg, rgba(0, 14, 36, 0.72) 0%, rgba(0, 18, 42, 0.45) 28%, rgba(0, 18, 42, 0.55) 58%, rgba(0, 14, 36, 0.88) 100%),
+      linear-gradient(90deg, rgba(0, 16, 40, 0.55) 0%, transparent 55%);
   }
 
   .campaign-hero-chrome {
     height: 76px;
-    z-index: 30;
   }
 
   .campaign-header-bar {
@@ -375,65 +514,103 @@ body.campaign-menu-open .whatsapp-float {
     height: 28px !important;
   }
 
+  .hero-stage {
+    justify-content: flex-end;
+    padding:
+      calc(76px + 1rem)
+      1.25rem
+      1.35rem;
+  }
+
+  .hero-copy {
+    width: 100%;
+    max-width: none;
+  }
+
+  .hero-name {
+    font-size: clamp(2.6rem, 11vw, 3.6rem);
+  }
+
+  .hero-slogan {
+    max-width: 28ch;
+  }
+
   .hero-button {
-    position: relative;
-    left: auto;
-    top: auto;
-    z-index: 20;
-    width: min(260px, calc(100% - 2.5rem));
+    width: min(280px, 100%);
     height: 50px;
-    margin: 0 1.25rem 0.35rem;
-    padding: 0 1.35rem 0 1.5rem;
-    font-size: 0.8125rem;
   }
 }
 
 @media (max-width: 767px) {
   .campaign-hero {
-    min-height: 85svh;
+    min-height: min(86svh, 760px);
   }
 
-  .hero-base-img--mobile {
-    object-position: 58% 12%;
+  .hero-bg-img {
+    object-position: 48% 35%;
+  }
+
+  .hero-stage {
+    padding-bottom: 1.1rem;
+  }
+
+  .hero-name {
+    font-size: clamp(2.4rem, 12.5vw, 3.1rem);
+  }
+
+  .hero-slogan {
+    font-size: 1rem;
+    max-width: none;
+  }
+
+  .hero-actions {
+    margin-top: 1.35rem;
   }
 
   .hero-button {
-    width: min(100%, calc(100% - 2.5rem));
-    max-width: 280px;
+    width: 100%;
+    max-width: 100%;
     height: 48px;
+  }
+
+  .hero-strip-item {
+    min-height: 46px;
+    padding: 0.7rem 1rem;
+    font-size: 0.66rem;
+    letter-spacing: 0.05em;
   }
 }
 
 @media (max-width: 767px) and (max-height: 700px) {
   .campaign-hero {
     min-height: 80svh;
-    padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
   }
 
-  .hero-button {
-    height: 46px;
-    margin-bottom: 0.45rem;
+  .hero-name {
+    font-size: clamp(2.2rem, 11vw, 2.8rem);
+  }
+
+  .hero-slogan {
+    margin-top: 0.85rem;
   }
 }
 
 @media (min-width: 768px) and (max-width: 1023px) {
-  .campaign-hero {
-    min-height: min(85svh, 820px);
+  .hero-stage {
+    padding-inline: 2rem;
   }
 
-  .hero-base-img--mobile {
-    object-position: center 22%;
+  .hero-copy {
+    max-width: 32rem;
   }
 
   .hero-button {
-    margin-left: 2rem;
     width: 280px;
     height: 52px;
   }
 }
 
-
-/* Títulos e links */
+/* Títulos e links (seções people) */
 .people-kicker {
   font-size: .67rem;
   font-weight: 950;

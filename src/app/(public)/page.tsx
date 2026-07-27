@@ -4,12 +4,16 @@ import {
   ArrowRight,
   CheckCircle2,
   Clock3,
+  Heart,
+  MapPin,
   MessageCircle,
   Target,
+  Users,
 } from "lucide-react";
 import { CampaignHomeHeader } from "@/components/campaign-home-header";
+import { CandidateMedia } from "@/components/candidate-media";
 import { Container } from "@/components/container";
-import { hasPhoto } from "@/lib/public-asset";
+import { placeMedia, resolveCandidateMedia } from "@/config/candidate-media";
 import { proposalNumber } from "@/config/bandeiras";
 import { content } from "@/config/site";
 import { getPosts, getProposals } from "@/lib/data";
@@ -19,13 +23,22 @@ import { formatShortDate } from "@/lib/utils";
 import { JsonLd } from "@/components/json-ld";
 import { buildPersonJsonLd } from "@/lib/json-ld";
 
+const shareImage =
+  resolveCandidateMedia("socialShare") || placeMedia.heroBackground;
+
 export const metadata = createPageMetadata({
   title: `${content.candidate.ballotName} | ${content.candidate.office}`,
   description: content.candidate.homeLead || content.candidate.shortBio,
   path: "/",
   absoluteTitle: true,
-  image: content.candidate.photos.hero,
+  image: shareImage,
 });
+
+function splitBallotName(name: string) {
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  if (parts.length <= 1) return { primary: name.trim(), accent: "" };
+  return { primary: parts[0], accent: parts.slice(1).join(" ") };
+}
 
 const listeningSteps = [
   {
@@ -54,74 +67,96 @@ export default async function HomePage() {
   const [featured, ...rest] = posts;
   const secondary = rest.slice(0, 2);
 
-  const aboutSrc = content.candidate.photos.about;
-  const showAboutPhoto = hasPhoto(aboutSrc);
   const aboutValues = content.values.slice(0, 3);
   const aboutParagraphs = content.candidate.bio.slice(0, 2);
   const achievements = content.achievements;
+  const nameParts = splitBallotName(content.candidate.ballotName);
 
   return (
     <>
       <JsonLd data={buildPersonJsonLd()} />
       <section className="campaign-hero" aria-labelledby="hero-title">
         <Image
-          src="/hero/hero-final.png"
+          src={placeMedia.heroBackground}
           alt=""
           fill
           priority
-          sizes="(max-width: 1023px) 0px, 100vw"
+          sizes="100vw"
           quality={85}
-          className="hero-base-img hero-base-img--desktop"
+          className="hero-bg-img"
         />
-        <Image
-          src="/images/demo-hero-mobile.webp"
-          alt=""
-          fill
-          priority
-          sizes="(max-width: 1023px) 100vw, 0px"
-          quality={80}
-          className="hero-base-img hero-base-img--mobile"
-        />
+        <div className="hero-veil" aria-hidden />
 
         <div className="campaign-hero-chrome">
           <CampaignHomeHeader />
         </div>
 
-        <h1 id="hero-title" className="sr-only">
-          {content.candidate.ballotName} — {content.candidate.office} pelo {content.candidate.state}
-        </h1>
-        <p className="sr-only">{content.candidate.slogan}</p>
+        <div className="hero-stage">
+          <div className="hero-copy">
+            <p className="hero-eyebrow">{content.candidate.office}</p>
+            <h1 id="hero-title" className="hero-name">
+              {nameParts.primary}
+              {nameParts.accent ? (
+                <span className="hero-name-accent">{nameParts.accent}</span>
+              ) : null}
+            </h1>
+            <p className="hero-slogan">
+              {content.candidate.slogan || (
+                <>
+                  Escuta e presença, de <strong>{content.candidate.city}</strong> para o{" "}
+                  <strong>{content.candidate.state}</strong>.
+                </>
+              )}
+            </p>
+            <div className="hero-actions">
+              <Link href="/sobre" className="hero-button">
+                <span>Conheça a trajetória</span>
+                <ArrowRight size={18} strokeWidth={2.2} aria-hidden />
+              </Link>
+            </div>
+          </div>
+        </div>
 
-        <Link href="/sobre" className="hero-button">
-          <span>Conheça a trajetória</span>
-          <ArrowRight size={18} strokeWidth={2.2} aria-hidden />
-        </Link>
+        <div className="hero-strip" aria-label="Destaques da campanha">
+          <div className="hero-strip-item hero-strip-item--yellow">
+            <Users size={18} strokeWidth={2.2} aria-hidden />
+            <span>Escuta e presença</span>
+          </div>
+          <div className="hero-strip-item hero-strip-item--green">
+            <MapPin size={18} strokeWidth={2.2} aria-hidden />
+            <span>
+              De {content.candidate.city} <em>para o {content.candidate.state}</em>
+            </span>
+          </div>
+          <div className="hero-strip-item hero-strip-item--navy">
+            <Heart size={18} strokeWidth={2.2} aria-hidden />
+            <span>Trabalho · Compromisso · Resultado</span>
+          </div>
+        </div>
       </section>
 
       <section className="about-section" aria-labelledby="about-title">
         <Container className="about-section-grid">
-          {showAboutPhoto && (
-            <div className="about-photo-col">
-              <figure className="about-photo-stage">
-                <Image
-                  src={aboutSrc}
-                  alt={`${content.candidate.ballotName} — ${content.candidate.city} e ${content.candidate.state}`}
-                  width={1122}
-                  height={1402}
-                  sizes="(max-width: 768px) 90vw, (max-width: 1280px) 360px, 400px"
-                  quality={80}
-                  className="about-photo-img"
-                />
-                <figcaption className="sr-only">
-                  {content.candidate.city}, {content.candidate.region}, {content.candidate.state}.
-                </figcaption>
-              </figure>
-              <Link href="/sobre" className="about-cta">
-                Conheça a trajetória completa
-                <ArrowRight size={18} strokeWidth={2.2} aria-hidden />
-              </Link>
-            </div>
-          )}
+          <div className="about-photo-col">
+            <figure className="about-photo-stage">
+              <CandidateMedia
+                slot="about"
+                alt=""
+                aspectRatio="4 / 5"
+                fallbackVariant="portrait"
+                fallbackCaption={`${content.candidate.city} · ${content.candidate.state}`}
+                className="about-photo-media"
+                sizes="(max-width: 768px) 90vw, (max-width: 1280px) 360px, 400px"
+              />
+              <figcaption className="sr-only">
+                {content.candidate.city}, {content.candidate.region}, {content.candidate.state}.
+              </figcaption>
+            </figure>
+            <Link href="/sobre" className="about-cta about-cta--media">
+              Conheça a trajetória completa
+              <ArrowRight size={18} strokeWidth={2.2} aria-hidden />
+            </Link>
+          </div>
 
           <div className="about-copy">
             <p className="about-kicker">Quem é {content.candidate.ballotName}</p>
@@ -148,13 +183,6 @@ export default async function HomePage() {
                 </li>
               ))}
             </ul>
-
-            {!showAboutPhoto && (
-              <Link href="/sobre" className="about-cta">
-                Conheça a trajetória completa
-                <ArrowRight size={18} strokeWidth={2.2} aria-hidden />
-              </Link>
-            )}
           </div>
         </Container>
       </section>

@@ -14,23 +14,34 @@ Edite `src/config/site.ts`:
 - e-mail, WhatsApp e redes sociais;
 - CNPJ e responsável legal após o registro.
 
-## 2. Cores
+## 2. Fotografias do candidato
 
-Edite as variáveis no início de `src/app/globals.css`:
+Edite `src/config/candidate-media.ts`:
 
-- `--brand`: cor principal;
-- `--brand-dark`: versão escura;
-- `--brand-soft`: fundo suave;
-- `--accent`: cor de destaque;
-- `--ink`: cor dos textos.
+```ts
+export const candidateMedia = {
+  heroDesktop: null,   // opcional — a Hero usa fundo institucional
+  heroMobile: null,
+  biography: "/images/cliente-bio.jpg",
+  profile: "/images/cliente-perfil.jpg",
+  about: "/images/cliente-sobre.jpg",
+  participate: null,
+  socialShare: "/images/cliente-og.jpg",
+};
+```
 
-## 3. Fotografia
+Com `null`, o site exibe um placeholder premium (gradiente + iniciais), sem “imagem quebrada”.
 
-Substitua os arquivos em `public/hero/` e `public/images/` pelas fotos oficiais do cliente (com autorização). As imagens atuais são apenas placeholders de layout da demonstração.
+O fundo da Hero (`/hero/place.jpg`) é institucional (cidade/ponte) e não usa foto de pessoa.
+
+## 3. Cores
+
+Edite as variáveis no início de `src/app/globals.css` / `src/styles/base.css`:
+
+- `--hero-blue`, `--hero-yellow`, `--hero-green`
+- demais tokens de marca
 
 ## 4. Conteúdo demonstrativo
-
-O site exibe conteúdo demonstrativo quando o banco ainda não está conectado. Depois de configurar o Neon, execute:
 
 ```bash
 npm run db:push

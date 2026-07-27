@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -11,8 +10,10 @@ import {
   Users,
   type LucideIcon,
 } from "lucide-react";
+import { CandidateMedia } from "@/components/candidate-media";
 import { Container } from "@/components/container";
 import { JsonLd } from "@/components/json-ld";
+import { placeMedia, resolveCandidateMedia } from "@/config/candidate-media";
 import { content } from "@/config/site";
 import { buildBreadcrumbJsonLd, buildPersonJsonLd } from "@/lib/json-ld";
 import { createPageMetadata } from "@/lib/page-metadata";
@@ -21,12 +22,13 @@ export const metadata = createPageMetadata({
   title: "Biografia",
   description:
     content.candidate.bio[0] ||
-    `Conheça a trajetória de ${content.candidate.ballotName} em Sua Cidade, na Sua Região e no Seu Estado.`,
+    `Conheça a trajetória de ${content.candidate.ballotName}.`,
   path: "/sobre",
-  image: content.candidate.photos.about,
+  image:
+    resolveCandidateMedia("biography") ||
+    resolveCandidateMedia("about") ||
+    placeMedia.heroBackground,
 });
-
-const BIO_PHOTO = "/images/demo-bio-cutout.png";
 
 const pillars: Array<{
   title: string;
@@ -99,15 +101,15 @@ export default function AboutPage() {
                   <span className="bio-deco-arc bio-deco-arc--green" />
                   <span className="bio-deco-glow" />
                 </div>
-                <Image
-                  src={BIO_PHOTO}
-                  alt={`${content.candidate.ballotName} — biografia`}
-                  width={1122}
-                  height={1402}
+                <CandidateMedia
+                  slot="biography"
+                  alt=""
                   priority
-                  unoptimized
+                  aspectRatio="4 / 5"
+                  fallbackVariant="portrait"
+                  fallbackCaption={`${content.candidate.city} · ${content.candidate.state}`}
+                  className="bio-photo-media"
                   sizes="(max-width: 899px) 86vw, 42vw"
-                  className="bio-photo"
                 />
               </div>
 

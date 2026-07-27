@@ -28,11 +28,15 @@ export const content = {
     ],
     /** Motivação adicional — ocultar se vazio */
     motivation: "",
+    /**
+     * Fotos do candidato: gerenciadas em `src/config/candidate-media.ts`.
+     * Mantido vazio aqui para compatibilidade — use candidateMedia.
+     */
     photos: {
-      hero: "/hero/hero-final.png",
-      heroPlace: "/images/demo-place-hero.jpg",
-      about: "/images/demo-about.png",
-      participate: "/images/demo-about.png",
+      hero: "",
+      heroPlace: "/hero/place.jpg",
+      about: "",
+      participate: "",
     },
   },
 

@@ -1,5 +1,3 @@
-import { readFile } from "node:fs/promises";
-import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { content } from "@/config/site";
 
@@ -14,14 +12,6 @@ const GREEN = "#08a64b";
 const WHITE = "#ffffff";
 
 export default async function OpenGraphImage() {
-  let photoSrc: string | null = null;
-  try {
-    const photoData = await readFile(join(process.cwd(), "public/images/demo-portrait.jpg"));
-    photoSrc = `data:image/jpeg;base64,${photoData.toString("base64")}`;
-  } catch {
-    photoSrc = null;
-  }
-
   const placeLine = [content.candidate.city, content.candidate.region, content.candidate.state]
     .filter(Boolean)
     .join(" · ");
@@ -83,154 +73,80 @@ export default async function OpenGraphImage() {
         <div
           style={{
             display: "flex",
+            flexDirection: "column",
+            justifyContent: "space-between",
             width: "100%",
             height: "100%",
-            padding: "52px 56px 52px 64px",
+            padding: "56px 64px",
             position: "relative",
           }}
         >
-          <div
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              justifyContent: "space-between",
-              width: photoSrc ? 680 : "100%",
-              height: "100%",
-            }}
-          >
-            <div style={{ display: "flex", flexDirection: "column" }}>
-              <div
-                style={{
-                  display: "flex",
-                  fontSize: 28,
-                  fontWeight: 800,
-                  letterSpacing: -0.5,
-                  color: WHITE,
-                }}
-              >
-                {content.candidate.ballotName}
-              </div>
-              <div
-                style={{
-                  display: "flex",
-                  marginTop: 36,
-                  alignItems: "center",
-                  gap: 14,
-                }}
-              >
-                <div
-                  style={{
-                    width: 36,
-                    height: 4,
-                    borderRadius: 999,
-                    background: YELLOW,
-                    display: "flex",
-                  }}
-                />
-                <div
-                  style={{
-                    display: "flex",
-                    fontSize: 22,
-                    fontWeight: 700,
-                    letterSpacing: 2.4,
-                    textTransform: "uppercase",
-                    color: YELLOW,
-                  }}
-                >
-                  {content.candidate.office}
-                </div>
-              </div>
-              <div
-                style={{
-                  display: "flex",
-                  marginTop: 22,
-                  fontSize: 64,
-                  fontWeight: 900,
-                  lineHeight: 0.95,
-                  letterSpacing: -2,
-                  color: WHITE,
-                  maxWidth: 620,
-                }}
-              >
-                Demonstração comercial
-              </div>
-              <div
-                style={{
-                  display: "flex",
-                  marginTop: 28,
-                  fontSize: 26,
-                  lineHeight: 1.35,
-                  color: "rgba(255,255,255,0.86)",
-                  maxWidth: 560,
-                  fontWeight: 500,
-                }}
-              >
-                {content.candidate.homeLead}
-              </div>
-            </div>
-
+          <div style={{ display: "flex", flexDirection: "column" }}>
             <div
               style={{
                 display: "flex",
-                alignItems: "center",
-                gap: 12,
-                fontSize: 20,
+                fontSize: 22,
                 fontWeight: 700,
-                letterSpacing: 1.2,
+                letterSpacing: 2.4,
                 textTransform: "uppercase",
-                color: "rgba(255,255,255,0.78)",
+                color: YELLOW,
               }}
             >
-              <div
-                style={{
-                  width: 10,
-                  height: 10,
-                  borderRadius: "50%",
-                  background: GREEN,
-                  display: "flex",
-                }}
-              />
-              {placeLine}
+              {content.candidate.office}
+            </div>
+            <div
+              style={{
+                display: "flex",
+                marginTop: 28,
+                fontSize: 84,
+                fontWeight: 900,
+                lineHeight: 0.92,
+                letterSpacing: -3,
+                color: WHITE,
+                maxWidth: 900,
+                textTransform: "uppercase",
+              }}
+            >
+              {content.candidate.ballotName}
+            </div>
+            <div
+              style={{
+                display: "flex",
+                marginTop: 28,
+                fontSize: 28,
+                lineHeight: 1.35,
+                color: "rgba(255,255,255,0.88)",
+                maxWidth: 720,
+                fontWeight: 500,
+              }}
+            >
+              {content.candidate.slogan || content.candidate.homeLead}
             </div>
           </div>
 
-          {photoSrc ? (
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: 12,
+              fontSize: 20,
+              fontWeight: 700,
+              letterSpacing: 1.2,
+              textTransform: "uppercase",
+              color: "rgba(255,255,255,0.78)",
+            }}
+          >
             <div
               style={{
-                marginLeft: "auto",
-                width: 380,
-                height: "100%",
+                width: 10,
+                height: 10,
+                borderRadius: "50%",
+                background: GREEN,
                 display: "flex",
-                alignItems: "flex-end",
-                justifyContent: "center",
-                position: "relative",
               }}
-            >
-              <div
-                style={{
-                  position: "absolute",
-                  width: 340,
-                  height: 340,
-                  borderRadius: "50%",
-                  bottom: 40,
-                  background: `radial-gradient(circle, rgba(255,211,26,0.2) 0%, rgba(8,166,75,0.12) 45%, transparent 70%)`,
-                  display: "flex",
-                }}
-              />
-              <img
-                src={photoSrc}
-                width={360}
-                height={520}
-                alt=""
-                style={{
-                  objectFit: "cover",
-                  objectPosition: "center top",
-                  borderRadius: 28,
-                  border: `3px solid rgba(255,211,26,0.35)`,
-                }}
-              />
-            </div>
-          ) : null}
+            />
+            {placeLine}
+          </div>
         </div>
       </div>
     ),

@@ -7,7 +7,7 @@ Este repositório é a versão **neutra** para demonstração comercial. O proje
 ## Personalização rápida
 
 1. Edite `src/config/site.ts` (nome, cargo, cidade, partido, bio, contato, redes)
-2. Troque as fotos em `public/images/` e `public/hero/`
+2. Coloque fotos do cliente em `public/` e aponte em `src/config/candidate-media.ts`
 3. Ajuste cores em `src/app/globals.css`
 4. Veja também `CUSTOMIZACAO.md`
 

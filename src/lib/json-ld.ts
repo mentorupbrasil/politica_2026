@@ -1,4 +1,5 @@
 import type { AgendaEvent } from "@/config/agenda";
+import { resolveCandidateMedia } from "@/config/candidate-media";
 import { content } from "@/config/site";
 import { getAbsoluteUrl } from "@/lib/page-metadata";
 import { getSiteUrl } from "@/lib/site-url";
@@ -52,7 +53,12 @@ export function websiteId() {
  */
 export function buildPersonJsonLd(): JsonLdObject {
   const { candidate, contact } = content;
-  const image = absoluteMedia(candidate.photos.about || candidate.photos.hero);
+  const image = absoluteMedia(
+    resolveCandidateMedia("profile") ||
+      resolveCandidateMedia("about") ||
+      resolveCandidateMedia("biography") ||
+      resolveCandidateMedia("socialShare"),
+  );
 
   const person: JsonLdObject = {
     "@context": "https://schema.org",
