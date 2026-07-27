@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+/* Base: reset, tokens, tipografia e utilitários compartilhados */
+@import "../styles/base.css";
+
+/* Componentes e páginas */
+@import "../styles/campaign-header-hero.css";
+@import "../styles/home-about.css";
+@import "../styles/home-bandeiras.css";
+@import "../styles/home-gabinete.css";
+@import "../styles/home-noticias-convite.css";
+@import "../styles/site-footer.css";
+@import "../styles/page-sobre.css";
+@import "../styles/page-propostas.css";
+@import "../styles/page-privacidade.css";
+@import "../styles/page-agenda.css";
+@import "../styles/page-participe.css";
